@@ -147,3 +147,108 @@ func TestStrings_replace(t *testing.T) {
 		})
 	}
 }
+
+func TestStrings_contains(t *testing.T) {
+	tests := []*testCase{
+		{
+			tmpl: `{{ . | contains "bcd" }}`,
+			data: "abcdef",
+			want: "true",
+		},
+		{
+			tmpl: `{{ . | contains "." }}`,
+			data: "50525214b2b1ab6268300ee363b87cab",
+			want: "false",
+		},
+	}
+
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("#%d", i+1), func(t *testing.T) {
+			assert(t, tt)
+		})
+	}
+}
+
+func TestStrings_startswith(t *testing.T) {
+	tests := []*testCase{
+		{
+			tmpl: `{{ . | startswith "https" }}`,
+			data: "https://example.com",
+			want: "true",
+		},
+		{
+			tmpl: `{{ . | startswith "." }}`,
+			data: "d48db8afb899a3ee1cd263a57d3e0643",
+			want: "false",
+		},
+	}
+
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("#%d", i+1), func(t *testing.T) {
+			assert(t, tt)
+		})
+	}
+}
+
+func TestStrings_endswith(t *testing.T) {
+	tests := []*testCase{
+		{
+			tmpl: `{{ . | endswith ".php" }}`,
+			data: "https://example.com/index.php",
+			want: "true",
+		},
+		{
+			tmpl: `{{ . | endswith "." }}`,
+			data: "66443fd7d8caf0f48ab506deadf14b42",
+			want: "false",
+		},
+	}
+
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("#%d", i+1), func(t *testing.T) {
+			assert(t, tt)
+		})
+	}
+}
+
+func TestStrings_trimprefix(t *testing.T) {
+	tests := []*testCase{
+		{
+			tmpl: `{{ . | trimprefix "my-" }}`,
+			data: "my-value",
+			want: "value",
+		},
+		{
+			tmpl: `{{ . | trimprefix "." }}`,
+			data: "b89c031e5aa24ab4da7a14aa66373fef",
+			want: "b89c031e5aa24ab4da7a14aa66373fef",
+		},
+	}
+
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("#%d", i+1), func(t *testing.T) {
+			assert(t, tt)
+		})
+	}
+}
+
+func TestStrings_trimsuffix(t *testing.T) {
+	tests := []*testCase{
+		{
+			tmpl: `{{ . | trimsuffix ".dev" }}`,
+			data: "Containerfile.dev",
+			want: "Containerfile",
+		},
+		{
+			tmpl: `{{ . | trimsuffix "." }}`,
+			data: "196040e001d2195f9203a0f1795042e2",
+			want: "196040e001d2195f9203a0f1795042e2",
+		},
+	}
+
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("#%d", i+1), func(t *testing.T) {
+			assert(t, tt)
+		})
+	}
+}
