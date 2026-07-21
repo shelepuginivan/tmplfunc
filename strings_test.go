@@ -252,3 +252,45 @@ func TestStrings_trimsuffix(t *testing.T) {
 		})
 	}
 }
+
+func TestStrings_index(t *testing.T) {
+	tests := []*testCase{
+		{
+			tmpl: `{{ . | index "--" }}`,
+			data: "aaa--bbbbbbb--",
+			want: "3",
+		},
+		{
+			tmpl: `{{ . | index "." }}`,
+			data: "5a9adcc573e852a8d78ef7241f34570b",
+			want: "-1",
+		},
+	}
+
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("#%d", i+1), func(t *testing.T) {
+			assert(t, tt)
+		})
+	}
+}
+
+func TestStrings_rindex(t *testing.T) {
+	tests := []*testCase{
+		{
+			tmpl: `{{ . | rindex "x" }}`,
+			data: "x_____x__x_",
+			want: "9",
+		},
+		{
+			tmpl: `{{ . | rindex "." }}`,
+			data: "94391183d8908e55f75d6bb410a83c07",
+			want: "-1",
+		},
+	}
+
+	for i, tt := range tests {
+		t.Run(fmt.Sprintf("#%d", i+1), func(t *testing.T) {
+			assert(t, tt)
+		})
+	}
+}
