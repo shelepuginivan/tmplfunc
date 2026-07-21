@@ -6,7 +6,14 @@ import (
 	"unicode/utf8"
 )
 
-func replace(oldnew []string, input string) (string, error) {
+func replace(args ...string) (string, error) {
+	if len(args) == 0 {
+		return "", fmt.Errorf("missing input")
+	}
+
+	oldnew := args[:len(args)-1]
+	input := args[len(args)-1]
+
 	if len(oldnew)%2 != 0 {
 		return "", fmt.Errorf("expected even number of arguments")
 	}
